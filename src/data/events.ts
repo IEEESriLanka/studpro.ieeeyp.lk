@@ -17,7 +17,7 @@ export interface Event {
 	topic?: string; // Adding topic as optional to maintain compatibility
 	/**
 	 * Category identifier for organizing events by type rather than by StudPro version.
-	 * Maps to an id in CATEGORY_CONFIGS (e.g. "career-fairs", "cv-clinics", "industry-visits").
+	 * Maps to an id in CATEGORY_CONFIGS (e.g. "career-fairs", "career-fairs", "industry-visits").
 	 * Add new category IDs to CATEGORY_CONFIGS to make them available here.
 	 */
 	category: string;
@@ -69,12 +69,12 @@ export const CATEGORY_CONFIGS: EventCategory[] = [
 		description:
 			"Career expos, job fairs, and recruitment events connecting students directly with employers.",
 	},
-	{
-		id: "cv-clinics",
-		label: "CV Clinics",
-		description:
-			"Workshops and sessions on CV writing, LinkedIn branding, interview preparation, and professional grooming.",
-	},
+	// {
+	// 	id: "career-fairs",
+	// 	label: "CV Clinics",
+	// 	description:
+	// 		"Workshops and sessions on CV writing, LinkedIn branding, interview preparation, and professional grooming.",
+	// },
 	{
 		id: "industry-visits",
 		label: "Industry Visits",
@@ -174,7 +174,7 @@ export const events: StudProVersion[] = [
 					"Craft your resume and upgrade your LinkedIn to the next level!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Upgrade Your LinkedIn to the Next Level",
 						date: "May 22, 2022",
 						time: "6.00 PM Onwards",
@@ -193,7 +193,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Create Your Job Winning CV - Session 1",
 						date: "May 29, 2022",
 						time: "5.00 PM Onwards",
@@ -210,7 +210,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Create Your Job Winning CV - Session 2",
 						date: "May 29, 2022",
 						time: "5.00 PM Onwards",
@@ -236,7 +236,7 @@ export const events: StudProVersion[] = [
 					"directly from industry Experts!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Telecommunications and Electronics Stream",
 						date: "June 19, 2022",
 						time: "5.00 PM - 6.00 PM",
@@ -254,7 +254,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Telecommunications and Electronics Stream",
 						date: "June 19, 2022",
 						time: "5.00 PM - 6.00 PM",
@@ -271,7 +271,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Electrical Stream",
 						date: "June 19, 2022",
 						time: "6.00 PM Onwards",
@@ -289,7 +289,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Computer Science Stream",
 						date: "June 26, 2022",
 						time: "5.00 PM - 6.00 PM",
@@ -313,7 +313,7 @@ export const events: StudProVersion[] = [
 					"Know nothing about the industry you will be stepping into? This is a session series exclusively for you!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Computing Session",
 						date: "July 09, 2022",
 						time: "5.30 PM Onwards",
@@ -331,7 +331,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Electrical Session",
 						date: "July 10, 2022",
 						time: "5.00 PM Onwards",
@@ -348,7 +348,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Telecommunications Session",
 						date: "July 10, 2022",
 						time: "5.30 PM Onwards",
@@ -365,7 +365,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Electronics Session",
 						date: "July 10, 2022",
 						time: "6.00 PM Onwards",
@@ -389,7 +389,7 @@ export const events: StudProVersion[] = [
 					"the IEEE Young Professionals Sri Lanka!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Workshop on Personal Grooming",
 						date: "September 15, 2022",
 						time: "6.00 PM Onwards",
@@ -406,7 +406,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Workshop on Personal Grooming",
 						date: "September 18, 2022",
 						time: "6.30 PM Onwards",
@@ -430,7 +430,7 @@ export const events: StudProVersion[] = [
 					"Unveil the true secret behind actually acing your interviews successfully with more tactics and more techniques.",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "General Interviews",
 						date: "October 01, 2022",
 						time: "4.00 PM - 5.00 PM",
@@ -451,7 +451,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Technical Interviews",
 						date: "October 02, 2022",
 						time: "6.00 PM - 6.30 PM",
@@ -468,7 +468,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Technical Interviews",
 						date: "October 02, 2022",
 						time: "6.30 PM - 7.00 PM",
@@ -495,7 +495,7 @@ export const events: StudProVersion[] = [
 					"Your Ethics session is here for the rescue!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Know Your Ethics",
 						date: "October 23, 2022",
 						time: "6.00 PM - 7.00 PM",
@@ -645,7 +645,7 @@ export const events: StudProVersion[] = [
 					"Learn the best practices for successful job hunting at our comprehensive workshop, A Better Way!",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "A Better Way",
 						date: "January 29, 2023",
 						time: "5.00 PM - 6.00 PM",
@@ -683,7 +683,7 @@ export const events: StudProVersion[] = [
 					"skills and knowledge to effectively brand themselves for career advancement.",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Personal Branding",
 						date: "May 18, 2023",
 						time: "6.00 PM Onwards",
@@ -702,7 +702,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Crafting Your LinkedIn Profile",
 						date: "May 20, 2023",
 						time: "6.00 PM Onwards",
@@ -720,7 +720,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Creating a Winning CV",
 						date: "May 27, 2023",
 						time: "6.00 PM Onwards",
@@ -746,7 +746,7 @@ export const events: StudProVersion[] = [
 					"Know Your Industry aimed to provide a comprehensive understanding of the Engineering and Computing domains in Sri Lanka.",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Know Your Industry",
 						date: "June 27, 2023",
 						time: "6 PM Onwards",
@@ -762,7 +762,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Know Your Industry",
 						date: "June 27, 2023",
 						time: "6.00 PM Onwards",
@@ -778,7 +778,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Know Your Industry",
 						date: "June 27, 2023",
 						time: "6.00 PM Onwards",
@@ -794,7 +794,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Know Your Industry",
 						date: "June 27, 2023",
 						time: "6.00 PM Onwards",
@@ -876,7 +876,7 @@ export const events: StudProVersion[] = [
 					"showcasing your skills and experience.",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Interview Mastery",
 						date: "August 30, 2023",
 						time: "7 PM Onwards",
@@ -895,7 +895,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "career-fairs",
 						title: "Interview Mastery",
 						date: "August 30, 2023",
 						time: "7.00 PM Onwards",
@@ -1086,7 +1086,7 @@ export const events: StudProVersion[] = [
 					"today’s job market.",
 				events: [
 					{
-						category: "cv-clinics",
+						category: "webinar",
 						title: "LinkedIn Mastery",
 						date: "March 22, 2025",
 						time: "7.00 PM Onwards",
@@ -1105,7 +1105,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "webinar",
 						title: "CV That Gets You Noticed",
 						date: "April 29, 2025",
 						time: "7.00 PM Onwards",
@@ -1124,7 +1124,7 @@ export const events: StudProVersion[] = [
 						venue: "Live via Zoom",
 					},
 					{
-						category: "cv-clinics",
+						category: "webinar",
 						title: "Personal Branding For Career Growth",
 						date: "May 17, 2025",
 						time: "7.00 PM Onwards",
@@ -1251,7 +1251,7 @@ export const events: StudProVersion[] = [
 					"A mentorship-based program that helps students and young professionals build career skills, gain industry insights, and grow their personal brand through real-world experience.",
 				events: [
 					{
-						category: "career-fairs",
+						category: "workshops",
 						title: " Young Protégé 2025",
 						date: "August 29, 2025",
 						time: "",
