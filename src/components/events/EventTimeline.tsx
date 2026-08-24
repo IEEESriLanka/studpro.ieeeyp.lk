@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EventCard } from "./EventCard";
+import { UpcomingEvents } from "./UpcomingEvents";
 import {
 	Carousel,
 	CarouselContent,
@@ -40,6 +41,12 @@ export function EventTimeline({ selectedCategory }: EventTimelineProps) {
 	const categoryConfig = CATEGORY_CONFIGS.find(
 		(c) => c.id === selectedCategory,
 	);
+
+	// Upcoming events are rendered with countdown timers instead of the
+	// year-grouped timeline — early return the dedicated view.
+	if (categoryConfig?.id === "upcoming") {
+		return <UpcomingEvents categoryConfig={categoryConfig} />;
+	}
 
 	// Get all events for this category, sorted by year desc
 	const categoryEvents = getEventsByCategory(selectedCategory);

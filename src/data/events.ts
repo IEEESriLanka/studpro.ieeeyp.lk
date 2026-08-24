@@ -8,6 +8,8 @@ export interface Event {
 	title: string;
 	description?: string;
 	date: string; // Using string for now, can be converted to Date when used with a database
+	/** Machine-readable ISO date (e.g. "2026-09-12T19:00:00") used by the countdown timer for upcoming events */
+	eventDate?: string;
 	time: string; // e.g., "14:00 - 16:00"
 	venue: string;
 	images: string[]; // array of paths or URLs to event images
@@ -55,6 +57,12 @@ export interface EventCategory {
  * The order of entries determines tab order on the events page.
  *///** */
 export const CATEGORY_CONFIGS: EventCategory[] = [
+	{
+		id: "upcoming",
+		label: "Upcoming Events",
+		description:
+			"Events happening soon — countdown timers keep you in the loop. Mark your calendar and stay tuned for details.",
+	},
 	{
 		id: "career-fairs",
 		label: "Career Fairs",
@@ -1291,6 +1299,67 @@ export const events: StudProVersion[] = [
 		description:
 			"StudPro 9.0 is a future edition focused on emerging AI workflows, product thinking, and industry readiness for the next generation of students.",
 		eventSeries: [
+			{
+				// MOCK DATA — placeholder upcoming events with future dates to
+				// demonstrate the "Upcoming Events" category and countdown timers.
+				// Replace with real upcoming event details.
+				title: "Coming Soon",
+				description:
+					"Mock upcoming events used to showcase the upcoming events section with countdown timers.",
+				events: [
+					{
+						category: "upcoming",
+						title: "event001",
+						date: "September 12, 2026",
+						eventDate: "2026-09-12T19:00:00",
+						time: "7.00 PM Onwards",
+						topic: "Mock upcoming event — placeholder",
+						description:
+							"Mock upcoming event (event001) demonstrating the upcoming events section with a live countdown timer. Replace this with real event details.",
+						images: ["/images/events/9.0/career-day-1-1.jpg"],
+						speaker: {
+							name: "To be announced",
+							title: "Speaker",
+							company: "Details coming soon",
+						},
+						venue: "Live via Zoom",
+					},
+					{
+						category: "upcoming",
+						title: "event002",
+						date: "October 03, 2026",
+						eventDate: "2026-10-03T18:00:00",
+						time: "6.00 PM Onwards",
+						topic: "Mock upcoming event — placeholder",
+						description:
+							"Mock upcoming event (event002) demonstrating the upcoming events section with a live countdown timer. Replace this with real event details.",
+						images: ["/images/events/9.0/young-protege-2025-1-1.jpg"],
+						speaker: {
+							name: "To be announced",
+							title: "Speaker",
+							company: "Details coming soon",
+						},
+						venue: "To be announced",
+					},
+					{
+						category: "upcoming",
+						title: "event003",
+						date: "November 15, 2026",
+						eventDate: "2026-11-15T10:00:00",
+						time: "10.00 AM Onwards",
+						topic: "Mock upcoming event — placeholder",
+						description:
+							"Mock upcoming event (event003) demonstrating the upcoming events section with a live countdown timer. Replace this with real event details.",
+						images: ["/images/events/9.0/Profile-2025-Phase-1-1.jpg"],
+						speaker: {
+							name: "To be announced",
+							title: "Speaker",
+							company: "Details coming soon",
+						},
+						venue: "To be announced",
+					},
+				],
+			},
 
 			{
 				title: "Profile Career Day 2026",
