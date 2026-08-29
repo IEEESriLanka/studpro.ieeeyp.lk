@@ -132,6 +132,15 @@ export function getAllFlattenedEvents(): EventWithContext[] {
 	return result;
 }
 
+export function getUpcomingEvents(): Array<EventWithContext & { eventDate: string }> {
+	return getEventsByCategory("upcoming")
+		.filter(
+			(event): event is EventWithContext & { eventDate: string } =>
+				!!event.eventDate,
+		)
+		.sort((a, b) => a.eventDate.localeCompare(b.eventDate));
+}
+
 /**
  * Returns all events belonging to the given category, flattened across all
  * StudPro versions. Results are sorted by year (descending, most recent first)
