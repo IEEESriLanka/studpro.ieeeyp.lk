@@ -1,7 +1,10 @@
 "use client";
 
-import { events } from "@/data/events";
-import { Event, StudProVersion } from "@/data/events";
+import {
+	type EventWithContext,
+	getLatestCompletedEvents,
+	getNextEventCompletionTimestamp,
+} from "@/data/events";
 import { useState, useEffect } from "react";
 import { EventCard } from "@/components/events/EventCard";
 import {
@@ -14,52 +17,53 @@ import Autoplay from "embla-carousel-autoplay";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Extended Event interface with additional properties for UI
-interface LatestEvent extends Event {
-	versionTitle: string;
-	seriesTitle: string;
-}
-
-// Function to get latest events
-const getLatestEvents = (
-	eventData: StudProVersion[],
-	limit = 3,
-): LatestEvent[] => {
-	const today = new Date();
-	const latestEvents: LatestEvent[] = [];
-
-	// Flatten all events from all versions and series
-	eventData.forEach((version) => {
-		version.eventSeries.forEach((series) => {
-			series.events.forEach((event) => {
-				const eventDate = new Date(event.date);
-				if (eventDate <= today) {
-					latestEvents.push({
-						...event,
-						// Adding extra properties to help with rendering
-						versionTitle: version.version,
-						seriesTitle: series.title,
-					});
-				}
-			});
-		});
-	});
-
-	// Sort by date (most recent first)
-	latestEvents.sort(
-		(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-	);
-
-	// Return limited number of events
-	return latestEvents.slice(0, limit);
-};
+const LATEST_EVENTS_LIMIT = 3;
+// Max safe 32-bit signed integer delay for setTimeout (~24.8 days)
+const MAX_TIMEOUT_MS = 2_147_483_647;
 
 export const Events = () => {
-	const [latestEvents, setLatestEvents] = useState<LatestEvent[]>([]);
+	const [latestEvents, setLatestEvents] = useState<EventWithContext[]>([]);
 
-	// Find latest events on component mount
+	// Load completed latest events and auto-update whenever a scheduled event completes
 	useEffect(() => {
-		setLatestEvents(getLatestEvents(events));
+		let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+		const refreshLatestEvents = () => {
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+				timeoutId = undefined;
+			}
+
+			const now = new Date();
+			setLatestEvents(getLatestCompletedEvents(LATEST_EVENTS_LIMIT, now));
+
+			const nextCompletion = getNextEventCompletionTimestamp(now);
+			if (nextCompletion !== null) {
+				const delay = Math.min(
+					Math.max(nextCompletion - now.getTime() + 1000, 1000),
+					MAX_TIMEOUT_MS,
+				);
+				timeoutId = setTimeout(refreshLatestEvents, delay);
+			}
+		};
+
+		const handleVisibilityOrFocus = () => {
+			if (document.visibilityState === "visible") {
+				refreshLatestEvents();
+			}
+		};
+
+		refreshLatestEvents();
+		window.addEventListener("focus", refreshLatestEvents);
+		document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+
+		return () => {
+			if (timeoutId) {
+				clearTimeout(timeoutId);
+			}
+			window.removeEventListener("focus", refreshLatestEvents);
+			document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+		};
 	}, []);
 
 	const [mobileCarouselApi, setMobileCarouselApi] = useState<CarouselApi>();
@@ -98,9 +102,9 @@ export const Events = () => {
 								setApi={setMobileCarouselApi}
 							>
 								<CarouselContent className="-ml-2">
-									{latestEvents.map((event, idx) => (
+									{latestEvents.map((event) => (
 										<CarouselItem
-											key={`mobile-latest-${idx}`}
+											key={`mobile-latest-${event.category}-${event.title}-${event.date}`}
 											className="flex justify-center"
 										>
 											<EventCard session={event} />
@@ -134,8 +138,8 @@ export const Events = () => {
 
 						{/* Desktop Grid */}
 						<div className="hidden md:grid mx-auto grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-6 md:mt-8 justify-items-center">
-							{latestEvents.map((event, idx) => (
-								<div key={`latest-${idx}`}>
+							{latestEvents.map((event) => (
+								<div key={`latest-${event.category}-${event.title}-${event.date}`}>
 									<EventCard session={event} />
 								</div>
 							))}
