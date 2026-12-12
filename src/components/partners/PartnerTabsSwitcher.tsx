@@ -20,18 +20,16 @@ export function PartnerTabsSwitcher() {
 	return (
 		<div className="w-full">
 			<Tabs defaultValue={uniqueYears[0]?.toString()} className="w-full">
-				<TabsList
-					className="grid w-full mb-8 bg-primary/30"
-					style={{
-						gridTemplateColumns: `repeat(${uniqueYears.length}, minmax(0, 1fr))`,
-					}}
-				>
-					{" "}
+				<TabsList className="flex flex-wrap justify-center gap-3 w-full mb-8 bg-transparent h-auto p-0">
 					{uniqueYears.map((year) => (
 						<TabsTrigger
 							key={year}
 							value={year.toString()}
-							className="text-sm font-medium bg-none text-secondary data-[state=active]:text-white data-[state=active]:bg-primary"
+							className="px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap
+								bg-white border-2 border-primary/20 text-secondary
+								hover:border-primary/50 hover:bg-primary/5 hover:text-primary
+								data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:border-primary
+								transition-all duration-200 shadow-sm data-[state=active]:shadow-md"
 						>
 							{yearVersionMap[year]}
 						</TabsTrigger>
