@@ -1,15 +1,6 @@
 "use client";
 
-import { useState } from "react";
 import { EventCard } from "./EventCard";
-import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	type CarouselApi,
-} from "@/components/ui/carousel";
-import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
 	getEventsByCategory,
 	CATEGORY_CONFIGS,
@@ -53,7 +44,16 @@ export function EventTimeline({
 	const sortedYears = Array.from(eventsByYear.keys()).sort((a, b) => b - a);
 
 	function renderEventGroup(events: any[]) {
-		return <EventCarousel events={events} />;
+		return (
+			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+				{events.map((event, idx) => (
+					<EventCard
+						key={`${event.id || event.title || "event"}-${idx}`}
+						session={event}
+					/>
+				))}
+			</div>
+		);
 	}
 
 	return (
@@ -114,70 +114,6 @@ export function EventTimeline({
 					})
 				)}
 			</div>
-		</div>
-	);
-}
-
-function EventCarousel({ events }: { events: any[] }) {
-	const [api, setApi] = useState<CarouselApi>();
-	const [canScrollPrev, setCanScrollPrev] = useState(false);
-	const [canScrollNext, setCanScrollNext] = useState(false);
-
-	const onSelect = () => {
-		if (!api) return;
-		setCanScrollPrev(api.canScrollPrev());
-		setCanScrollNext(api.canScrollNext());
-	};
-
-	return (
-		<div className="relative w-full px-4 sm:px-12">
-			<Carousel
-				setApi={(cApi) => {
-					setApi(cApi);
-					if (cApi) {
-						cApi.on("select", onSelect);
-						cApi.on("reInit", onSelect);
-					}
-				}}
-				opts={{
-					align: "start",
-					loop: false,
-				}}
-				className="w-full"
-			>
-				<CarouselContent className="-ml-4">
-					{events.map((event, idx) => (
-						<CarouselItem
-							key={`${event.id || event.title || "event"}-${idx}`}
-							className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
-						>
-							<EventCard session={event} />
-						</CarouselItem>
-					))}
-				</CarouselContent>
-
-				{canScrollPrev && (
-					<Button
-						variant="outline"
-						size="icon"
-						className="absolute -left-2 top-1/2 -translate-y-1/2 rounded-full bg-white shadow-md border-primary/20 hover:bg-primary hover:text-white z-10"
-						onClick={() => api?.scrollPrev()}
-					>
-						<ChevronLeft className="h-4 w-4" />
-					</Button>
-				)}
-
-				{canScrollNext && (
-					<Button
-						variant="outline"
-						size="icon"
-						className="absolute -right-2 top-1/2 -translate-y-1/2 rounded-full bg-white shadow-md border-primary/20 hover:bg-primary hover:text-white z-10"
-						onClick={() => api?.scrollNext()}
-					>
-						<ChevronRight className="h-4 w-4" />
-					</Button>
-				)}
-			</Carousel>
 		</div>
 	);
 }
