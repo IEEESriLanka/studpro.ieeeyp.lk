@@ -2,6 +2,12 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { events as staticEvents, type EventWithContext, CATEGORY_CONFIGS } from "@/data/events";
 import type { DeliveryMode } from "@/lib/constants/events";
 
+export interface PublicEventCategory {
+	id: string;
+	label: string;
+	display_order: number;
+}
+
 export interface PublicSpeaker {
 	id: string;
 	name: string;
@@ -297,4 +303,35 @@ export async function getSeriesEvents(
 			}
 			return new Date(a.event_date).getTime() - new Date(b.event_date).getTime();
 		});
+}
+
+/**
+ * Fetches dynamic event categories from Supabase, ordered by display_order.
+ * Falls back to static CATEGORY_CONFIGS if the table is not yet migrated or empty.
+ */
+export async function getEventCategories(): Promise<PublicEventCategory[]> {
+	try {
+		const supabase = createAdminClient();
+		const { data, error } = await (supabase as any)
+			.from("event_categories")
+			.select("id, label, display_order")
+			.order("display_order", { ascending: true })
+			.order("label", { ascending: true });
+
+		if (!error && data && data.length > 0) {
+			return data.map((c: any) => ({
+				id: c.id,
+				label: c.label,
+				display_order: Number(c.display_order) || 0,
+			}));
+		}
+	} catch (e) {
+		console.warn("Falling back to static event categories:", e);
+	}
+
+	return CATEGORY_CONFIGS.map((c, index) => ({
+		id: c.id,
+		label: c.label,
+		display_order: index + 1,
+	}));
 }

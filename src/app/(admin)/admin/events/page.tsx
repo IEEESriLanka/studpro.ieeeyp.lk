@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentAdmin } from "@/app/actions/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { EventsManager } from "@/components/admin/events/EventsManager";
+import { getEventCategories } from "@/lib/data/events";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function AdminEventsPage() {
 	}
 	const adminClient = createAdminClient();
 
-	const [eventsRes, cyclesRes, seriesRes, companiesRes] = await Promise.all([
+	const [eventsRes, cyclesRes, seriesRes, companiesRes, categories] = await Promise.all([
 		adminClient
 			.from("events")
 			.select("*, speakers(*)")
@@ -29,6 +30,7 @@ export default async function AdminEventsPage() {
 			.from("companies")
 			.select("id, name, logo_url, web_link")
 			.order("name", { ascending: true }),
+		getEventCategories(),
 	]);
 
 	// Defensively fetch linked event_companies
@@ -60,6 +62,7 @@ export default async function AdminEventsPage() {
 			cycles={cyclesRes.data || []}
 			series={seriesRes.data || []}
 			companies={companiesRes.data || []}
+			categories={categories}
 		/>
 	);
 }

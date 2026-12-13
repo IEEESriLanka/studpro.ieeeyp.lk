@@ -16,19 +16,23 @@ import {
 	Building2,
 	Clock,
 	Layers,
+	Tag,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventModal } from "./EventModal";
 import { SeriesModal } from "./SeriesModal";
+import { CategoryModal } from "./CategoryModal";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 import { deleteEvent } from "@/app/actions/events";
 import { EVENT_CATEGORIES, type DeliveryMode } from "@/lib/constants/events";
+import type { PublicEventCategory } from "@/lib/data/events";
 
 interface EventsManagerProps {
 	initialEvents: any[];
 	cycles: Array<{ id: string; version: string; year: number }>;
 	series: Array<{ id: string; cycle_id: string; title: string }>;
 	companies?: Array<{ id: string; name: string; logo_url: string; web_link?: string | null }>;
+	categories?: PublicEventCategory[];
 }
 
 export function EventsManager({
@@ -36,8 +40,25 @@ export function EventsManager({
 	cycles,
 	series,
 	companies = [],
+	categories,
 }: EventsManagerProps) {
 	const router = useRouter();
+
+	const resolvedCategories: PublicEventCategory[] =
+		categories && categories.length > 0
+			? categories
+			: EVENT_CATEGORIES.map((c, idx) => ({
+					id: c.value,
+					label: c.label,
+					display_order: idx + 1,
+				}));
+
+	const categoryEventCounts: Record<string, number> = {};
+	initialEvents.forEach((ev) => {
+		if (ev.category) {
+			categoryEventCounts[ev.category] = (categoryEventCounts[ev.category] || 0) + 1;
+		}
+	});
 
 	const [search, setSearch] = useState("");
 	const [selectedCategory, setSelectedCategory] = useState("all");
@@ -47,6 +68,7 @@ export function EventsManager({
 	// Modals state
 	const [modalOpen, setModalOpen] = useState(false);
 	const [seriesModalOpen, setSeriesModalOpen] = useState(false);
+	const [categoryModalOpen, setCategoryModalOpen] = useState(false);
 	const [editingEvent, setEditingEvent] = useState<any | null>(null);
 	const [deletingEvent, setDeletingEvent] = useState<any | null>(null);
 
@@ -109,7 +131,17 @@ export function EventsManager({
 					</p>
 				</div>
 
-				<div className="flex items-center gap-2.5 self-start sm:self-auto">
+				<div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => setCategoryModalOpen(true)}
+						className="border-slate-800 bg-slate-900 text-slate-200 hover:text-white flex items-center gap-2 cursor-pointer shadow-sm text-sm"
+					>
+						<Tag className="w-4 h-4 text-[#EE7929]" />
+						<span>Manage Categories</span>
+					</Button>
+
 					<Button
 						type="button"
 						variant="outline"
@@ -153,8 +185,8 @@ export function EventsManager({
 							className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-sm focus:ring-2 focus:ring-[#EE7929]/50 focus:border-[#EE7929] outline-none"
 						>
 							<option value="all">All Categories</option>
-							{EVENT_CATEGORIES.map((c) => (
-								<option key={c.value} value={c.value}>
+							{resolvedCategories.map((c) => (
+								<option key={c.id} value={c.id}>
 									{c.label}
 								</option>
 							))}
@@ -372,6 +404,16 @@ export function EventsManager({
 				cycles={cycles}
 				series={series}
 				companies={companies}
+				categories={resolvedCategories}
+				onSuccess={() => router.refresh()}
+			/>
+
+			{/* Category Management Modal */}
+			<CategoryModal
+				isOpen={categoryModalOpen}
+				onClose={() => setCategoryModalOpen(false)}
+				categories={resolvedCategories}
+				eventCounts={categoryEventCounts}
 				onSuccess={() => router.refresh()}
 			/>
 

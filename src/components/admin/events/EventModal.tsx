@@ -29,6 +29,7 @@ import {
 	EVENT_CATEGORIES,
 	SERIES_STAGES_SUGGESTIONS,
 } from "@/lib/constants/events";
+import type { PublicEventCategory } from "@/lib/data/events";
 
 interface EventModalProps {
 	isOpen: boolean;
@@ -37,6 +38,7 @@ interface EventModalProps {
 	cycles: Array<{ id: string; version: string; year: number }>;
 	series: Array<{ id: string; cycle_id: string; title: string }>;
 	companies?: Array<{ id: string; name: string; logo_url: string; web_link?: string | null }>;
+	categories?: PublicEventCategory[];
 	onSuccess: () => void;
 }
 
@@ -47,6 +49,7 @@ export function EventModal({
 	cycles,
 	series,
 	companies = [],
+	categories,
 	onSuccess,
 }: EventModalProps) {
 	const isEdit = !!event;
@@ -365,12 +368,15 @@ export function EventModal({
 							</label>
 							<select
 								name="category"
-								defaultValue={event?.category || "workshops"}
+								defaultValue={event?.category || (categories?.[0]?.id ?? "workshops")}
 								required
 								className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:ring-2 focus:ring-[#EE7929]/50 focus:border-[#EE7929] outline-none"
 							>
-								{EVENT_CATEGORIES.map((cat) => (
-									<option key={cat.value} value={cat.value}>
+								{(categories && categories.length > 0
+									? categories
+									: EVENT_CATEGORIES.map((c, i) => ({ id: c.value, label: c.label, display_order: i + 1 }))
+								).map((cat) => (
+									<option key={cat.id} value={cat.id}>
 										{cat.label}
 									</option>
 								))}
