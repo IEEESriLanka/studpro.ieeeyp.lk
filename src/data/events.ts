@@ -9,6 +9,7 @@ export interface Event {
 	title: string;
 	description?: string;
 	date: string; // Using string for now, can be converted to Date when used with a database
+	eventDate?: string; // Optional ISO date-time string for exact chronological sorting
 	time: string; // e.g., "14:00 - 16:00"
 	venue: string;
 	images: string[]; // array of paths or URLs to event images
@@ -123,6 +124,65 @@ export function getAllFlattenedEvents(): EventWithContext[] {
 		});
 	});
 	return result;
+}
+
+/**
+ * Parses an event's timestamp in milliseconds, preferring the exact ISO
+ * `eventDate` when present and falling back to the display `date` string.
+ * Returns null if the date cannot be parsed.
+ */
+export function getEventTimestamp(
+	event: Pick<Event, "date" | "eventDate">,
+): number | null {
+	const raw = event.eventDate ?? event.date;
+	if (!raw) return null;
+	const timestamp = new Date(raw).getTime();
+	return Number.isNaN(timestamp) ? null : timestamp;
+}
+
+/**
+ * Returns the most recently completed events (timestamp <= now), sorted
+ * newest first. Automatically includes any event (including former upcoming
+ * events) once its scheduled date/time has passed.
+ */
+export function getLatestCompletedEvents(
+	limit = 3,
+	now: Date = new Date(),
+): EventWithContext[] {
+	const nowMs = now.getTime();
+
+	return getAllFlattenedEvents()
+		.map((event) => ({ event, timestamp: getEventTimestamp(event) }))
+		.filter(
+			(entry): entry is { event: EventWithContext; timestamp: number } =>
+				entry.timestamp !== null && entry.timestamp <= nowMs,
+		)
+		.sort((a, b) => b.timestamp - a.timestamp)
+		.slice(0, limit)
+		.map((entry) => entry.event);
+}
+
+/**
+ * Returns the timestamp (in ms) of the soonest event that has not yet
+ * completed relative to `now`, or null if all events are already completed.
+ * Used to schedule automatic updates on the home page Latest Events section.
+ */
+export function getNextEventCompletionTimestamp(
+	now: Date = new Date(),
+): number | null {
+	const nowMs = now.getTime();
+	let nextTimestamp: number | null = null;
+
+	for (const event of getAllFlattenedEvents()) {
+		const ts = getEventTimestamp(event);
+		if (ts !== null && ts > nowMs) {
+			if (nextTimestamp === null || ts < nextTimestamp) {
+				nextTimestamp = ts;
+			}
+		}
+	}
+
+	return nextTimestamp;
 }
 
 /**
