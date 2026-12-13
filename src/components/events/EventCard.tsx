@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -26,6 +27,40 @@ export function EventCard({ session }: EventCardProps) {
 	const firstImage = session.images && session.images.length > 0 ? session.images[0] : null;
 	const deliveryMode: DeliveryMode = session.delivery_mode || "physical";
 	const seriesTitle = session.series?.title || session.seriesTitle;
+
+	const [countdown, setCountdown] = useState<{
+		days: number;
+		hours: number;
+		minutes: number;
+		seconds: number;
+	} | null>(null);
+
+	useEffect(() => {
+		if (!dateDisplay) return;
+		const targetMs = new Date(dateDisplay).getTime();
+		if (Number.isNaN(targetMs)) return;
+
+		const update = () => {
+			const diff = targetMs - Date.now();
+			if (diff <= 0) {
+				setCountdown(null);
+				return false;
+			}
+			setCountdown({
+				days: Math.floor(diff / 86_400_000),
+				hours: Math.floor((diff % 86_400_000) / 3_600_000),
+				minutes: Math.floor((diff % 3_600_000) / 60_000),
+				seconds: Math.floor((diff % 60_000) / 1000),
+			});
+			return true;
+		};
+
+		if (!update()) return;
+		const timer = setInterval(() => {
+			if (!update()) clearInterval(timer);
+		}, 1000);
+		return () => clearInterval(timer);
+	}, [dateDisplay]);
 
 	return (
 		<Card
@@ -134,6 +169,29 @@ export function EventCard({ session }: EventCardProps) {
 							<p className="text-xs text-black/80 mt-2 leading-relaxed line-clamp-3">
 								{session.description}
 							</p>
+						)}
+
+						{countdown && (
+							<div className="grid grid-cols-4 gap-2 w-full mt-3 pt-3 border-t border-slate-100">
+								{[
+									{ label: "Days", value: countdown.days },
+									{ label: "Hrs", value: countdown.hours },
+									{ label: "Min", value: countdown.minutes },
+									{ label: "Sec", value: countdown.seconds },
+								].map((unit) => (
+									<div
+										key={unit.label}
+										className="rounded-lg bg-slate-50 border border-slate-200 py-1.5 px-1 text-center"
+									>
+										<div className="text-sm font-bold text-secondary tabular-nums leading-tight">
+											{String(unit.value).padStart(2, "0")}
+										</div>
+										<div className="text-[10px] font-medium text-slate-500">
+											{unit.label}
+										</div>
+									</div>
+								))}
+							</div>
 						)}
 					</div>
 				</div>
