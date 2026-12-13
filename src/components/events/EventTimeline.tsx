@@ -14,19 +14,22 @@ import {
 	getEventsByCategory,
 	CATEGORY_CONFIGS,
 } from "@/data/events";
+import type { PublicEventCategory } from "@/lib/data/events";
 
 interface EventTimelineProps {
 	selectedCategory: string;
 	allEvents?: any[];
+	categories?: PublicEventCategory[];
 }
 
 export function EventTimeline({
 	selectedCategory,
 	allEvents,
+	categories,
 }: EventTimelineProps) {
-	const categoryConfig = CATEGORY_CONFIGS.find(
-		(c) => c.id === selectedCategory,
-	);
+	const categoryConfig =
+		categories?.find((c) => c.id.toLowerCase() === selectedCategory.toLowerCase()) ||
+		CATEGORY_CONFIGS.find((c) => c.id.toLowerCase() === selectedCategory.toLowerCase());
 
 	// Filter events for this category
 	let categoryEvents: any[] = [];
@@ -62,11 +65,6 @@ export function EventTimeline({
 					<span className="text-secondary me-2">Pro</span>
 					<span className="text-black">{categoryConfig?.label || selectedCategory}</span>
 				</h1>
-				{categoryConfig?.description && (
-					<p className="text-gray-600 text-lg max-w-2xl mx-auto">
-						{categoryConfig.description}
-					</p>
-				)}
 			</div>
 
 			{/* Timeline */}

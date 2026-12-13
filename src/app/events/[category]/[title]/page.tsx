@@ -1,7 +1,12 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { getPublicEventBySlug, getSeriesEvents, type PublicSpeaker } from "@/lib/data/events";
+import {
+	getEventCategories,
+	getPublicEventBySlug,
+	getSeriesEvents,
+	type PublicSpeaker,
+} from "@/lib/data/events";
 import { CATEGORY_CONFIGS } from "@/data/events";
 import { Card } from "@/components/ui/card";
 import { BackButton } from "@/components/ui/back-button";
@@ -28,15 +33,18 @@ export default async function EventPage(props: {
 	const params = await props.params;
 	const decodedTitle = decodeURIComponent(params.title);
 
-	const found = await getPublicEventBySlug(params.category, decodedTitle);
+	const [found, categories] = await Promise.all([
+		getPublicEventBySlug(params.category, decodedTitle),
+		getEventCategories(),
+	]);
 
 	if (!found) {
 		return notFound();
 	}
 
-	const categoryConfig = CATEGORY_CONFIGS.find(
-		(c) => c.id === params.category,
-	);
+	const categoryConfig =
+		categories.find((c) => c.id.toLowerCase() === params.category.toLowerCase()) ||
+		CATEGORY_CONFIGS.find((c) => c.id.toLowerCase() === params.category.toLowerCase());
 
 	const speakers: PublicSpeaker[] = found.speakers || [];
 	const companies = found.companies || [];

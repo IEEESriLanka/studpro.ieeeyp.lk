@@ -3,17 +3,28 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EventTimeline } from "@/components/events/EventTimeline";
 import { CATEGORY_CONFIGS } from "@/data/events";
+import type { PublicEventCategory } from "@/lib/data/events";
 
 interface TabsSwitcherProps {
 	allEvents?: any[];
+	categories?: PublicEventCategory[];
 }
 
-export function TabsSwitcher({ allEvents }: TabsSwitcherProps) {
+export function TabsSwitcher({ allEvents, categories }: TabsSwitcherProps) {
+	const resolvedCategories =
+		categories && categories.length > 0
+			? categories
+			: CATEGORY_CONFIGS.map((c, idx) => ({
+					id: c.id,
+					label: c.label,
+					display_order: idx + 1,
+				}));
+
 	return (
 		<div className="w-full">
-			<Tabs defaultValue={CATEGORY_CONFIGS[0]?.id} className="w-full">
+			<Tabs defaultValue={resolvedCategories[0]?.id} className="w-full">
 				<TabsList className="flex flex-wrap justify-center gap-3 w-full mb-8 bg-transparent h-auto p-0">
-					{CATEGORY_CONFIGS.map((config) => (
+					{resolvedCategories.map((config) => (
 						<TabsTrigger
 							key={config.id}
 							value={config.id}
@@ -28,11 +39,12 @@ export function TabsSwitcher({ allEvents }: TabsSwitcherProps) {
 					))}
 				</TabsList>
 
-				{CATEGORY_CONFIGS.map((config) => (
+				{resolvedCategories.map((config) => (
 					<TabsContent key={config.id} value={config.id} className="mt-0">
 						<EventTimeline
 							selectedCategory={config.id}
 							allEvents={allEvents}
+							categories={resolvedCategories}
 						/>
 					</TabsContent>
 				))}
