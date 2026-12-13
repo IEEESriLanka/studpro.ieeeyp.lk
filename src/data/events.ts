@@ -9,6 +9,7 @@ export interface Event {
 	title: string;
 	description?: string;
 	date: string; // Using string for now, can be converted to Date when used with a database
+	eventDate?: string; // Optional ISO date-time string for exact chronological sorting
 	time: string; // e.g., "14:00 - 16:00"
 	venue: string;
 	images: string[]; // array of paths or URLs to event images
