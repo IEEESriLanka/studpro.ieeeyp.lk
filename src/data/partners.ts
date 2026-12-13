@@ -3,6 +3,9 @@ import { Company, companyMap } from "@/data/companies";
 export interface PartnerRecord {
 	companyId: string;
 	partnerLevel?: string;
+	companyName?: string;
+	logo?: string;
+	website?: string | null;
 }
 
 export interface PartnersByYear {
@@ -367,10 +370,13 @@ export const partnersByYear: PartnersByYear[] = [
 	},
 ];
 
-export function calculatePartnerYears(partner: PartnerRecord): number {
+export function calculatePartnerYears(
+	partner: PartnerRecord,
+	allYears: PartnersByYear[] = partnersByYear,
+): number {
 	// Count the number of year groups a partner occurs in
 	return (
-		partnersByYear.filter((yearGroup: PartnersByYear) =>
+		allYears.filter((yearGroup: PartnersByYear) =>
 			yearGroup.partners.some(
 				(p: PartnerRecord) => p.companyId === partner.companyId,
 			),
@@ -379,9 +385,14 @@ export function calculatePartnerYears(partner: PartnerRecord): number {
 }
 
 export function getPartnerByPartnerRecord(partner: PartnerRecord): Partner {
-	// Get the company details from the companyMap
+	// Prefer live Supabase data on the record, falling back to static companyMap
+	const staticCompany = companyMap[partner.companyId];
 	return {
-		...companyMap[partner.companyId],
+		...staticCompany,
+		id: partner.companyId,
+		name: partner.companyName ?? staticCompany?.name ?? "",
+		logo: partner.logo || staticCompany?.logo,
+		website: partner.website ?? staticCompany?.website,
 		partnerLevel: partner.partnerLevel,
 	};
 }
