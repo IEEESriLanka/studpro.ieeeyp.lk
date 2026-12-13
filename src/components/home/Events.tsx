@@ -1,10 +1,7 @@
 "use client";
 
-import {
-	type EventWithContext,
-	getLatestCompletedEvents,
-	getNextEventCompletionTimestamp,
-} from "@/data/events";
+import { getLatestCompletedEvents } from "@/data/events";
+import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
 import { EventCard } from "@/components/events/EventCard";
 import {
@@ -18,52 +15,70 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const LATEST_EVENTS_LIMIT = 3;
-// Max safe 32-bit signed integer delay for setTimeout (~24.8 days)
-const MAX_TIMEOUT_MS = 2_147_483_647;
 
 export const Events = () => {
-	const [latestEvents, setLatestEvents] = useState<EventWithContext[]>([]);
+	const [latestEvents, setLatestEvents] = useState<any[]>([]);
 	const [mobileCarouselApi, setMobileCarouselApi] = useState<CarouselApi>();
 
-	// Load completed latest events and auto-update whenever a scheduled event completes
+	// Fetch latest completed events from Supabase (with static fallback) and refresh on tab focus
 	useEffect(() => {
-		let timeoutId: ReturnType<typeof setTimeout> | undefined;
+		let isCancelled = false;
 
-		const refreshLatestEvents = () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-				timeoutId = undefined;
+		const loadLatestEvents = async () => {
+			try {
+				const supabase = createClient();
+				const todayIso = new Date().toISOString().split("T")[0];
+
+				const { data, error } = await (supabase as any)
+					.from("events")
+					.select(`
+						id,
+						title,
+						topic,
+						category,
+						event_date,
+						time,
+						venue,
+						description,
+						images,
+						delivery_mode,
+						series_stage,
+						series_order,
+						cycle:studpro_cycles(id, version, year, is_active),
+						series:event_series(id, title),
+						speakers(*)
+					`)
+					.lte("event_date", todayIso)
+					.order("event_date", { ascending: false })
+					.limit(LATEST_EVENTS_LIMIT);
+
+				if (!isCancelled && !error && data && data.length > 0) {
+					setLatestEvents(data);
+					return;
+				}
+			} catch (err) {
+				console.warn("Falling back to static latest events:", err);
 			}
 
-			const now = new Date();
-			setLatestEvents(getLatestCompletedEvents(LATEST_EVENTS_LIMIT, now));
-
-			const nextCompletion = getNextEventCompletionTimestamp(now);
-			if (nextCompletion !== null) {
-				const delay = Math.min(
-					Math.max(nextCompletion - now.getTime() + 1000, 1000),
-					MAX_TIMEOUT_MS,
-				);
-				timeoutId = setTimeout(refreshLatestEvents, delay);
+			if (!isCancelled) {
+				setLatestEvents(getLatestCompletedEvents(LATEST_EVENTS_LIMIT, new Date()));
 			}
 		};
 
-		const handleVisibilityOrFocus = () => {
+		const handleVisibilityChange = () => {
 			if (document.visibilityState === "visible") {
-				refreshLatestEvents();
+				void loadLatestEvents();
 			}
 		};
 
-		refreshLatestEvents();
-		window.addEventListener("focus", refreshLatestEvents);
-		document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+		void loadLatestEvents();
+		window.addEventListener("focus", loadLatestEvents);
+		document.addEventListener("visibilitychange", handleVisibilityChange);
 
 		return () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-			}
-			window.removeEventListener("focus", refreshLatestEvents);
-			document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+			isCancelled = true;
+			window.removeEventListener("focus", loadLatestEvents);
+			document.removeEventListener("visibilitychange", handleVisibilityChange);
 		};
 	}, []);
 
@@ -103,7 +118,7 @@ export const Events = () => {
 								<CarouselContent className="-ml-2">
 									{latestEvents.map((event) => (
 										<CarouselItem
-											key={`mobile-latest-${event.category}-${event.title}-${event.date}`}
+											key={`mobile-latest-${event.id || `${event.category}-${event.title}-${event.event_date || event.date}`}`}
 											className="flex justify-center"
 										>
 											<EventCard session={event} />
@@ -138,7 +153,7 @@ export const Events = () => {
 						{/* Desktop Grid */}
 						<div className="hidden md:grid mx-auto grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-6 md:mt-8 justify-items-center">
 							{latestEvents.map((event) => (
-								<div key={`latest-${event.category}-${event.title}-${event.date}`}>
+								<div key={`latest-${event.id || `${event.category}-${event.title}-${event.event_date || event.date}`}`}>
 									<EventCard session={event} />
 								</div>
 							))}
