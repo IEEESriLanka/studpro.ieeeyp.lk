@@ -60,8 +60,7 @@ export const CATEGORY_CONFIGS: EventCategory[] = [
 	{
 		id: "upcoming",
 		label: "Upcoming Events",
-		description:
-			"Events happening soon — countdown timers keep you in the loop. Mark your calendar and stay tuned for details.",
+		description: "Scheduled StudPro sessions and upcoming events.",
 	},
 	{
 		id: "career-fairs",

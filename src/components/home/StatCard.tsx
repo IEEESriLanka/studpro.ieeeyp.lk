@@ -26,11 +26,11 @@ export const StatCard = ({ stat, cardStyle, textStyle }: StatCardProps) => {
 	return (
 		<Card
 			className={cn(
-				"flex flex-row w-64 p-8 border-2 border-white shadow-2xl",
+				"flex flex-row items-center gap-4 w-64 p-8 border-2 border-white shadow-sm",
 				cardStyle,
 			)}
 		>
-			<div className="flec items-center justify-center">
+			<div className="flex items-center justify-center">
 				{stat.icon &&
 					(() => {
 						const Icon = iconMap[stat.icon] || Bs.BsAward;

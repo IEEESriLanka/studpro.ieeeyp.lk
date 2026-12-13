@@ -115,39 +115,17 @@ export function EventTimeline({ selectedCategory }: EventTimelineProps) {
 								{/* Sub-category (series) groups within year */}
 								<div className="space-y-12">
 									{Array.from(bySeries.entries()).map(([seriesTitle, seriesEvents]) => (
-										<div key={seriesTitle} className="relative">
-											{/* Timeline sidebar with icon */}
-											<div className="relative ml-16">
-												{/* Vertical timeline line */}
-												<div className="absolute left-0 top-8 bottom-0 w-0.5 bg-secondary/30" />
+										<div key={seriesTitle} className="space-y-5">
+											{/* Series header */}
+											<div className="border-l-4 border-secondary pl-4 py-0.5">
+												<h3 className="text-xl md:text-2xl font-semibold text-gray-900">
+													{seriesTitle}
+												</h3>
+											</div>
 
-												{/* Series header */}
-												<div className="relative mb-6">
-													<div className="absolute -left-5 z-10">
-														<div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center shadow-md">
-															<svg
-																width="20"
-																height="20"
-																fill="currentColor"
-																className="text-white"
-																viewBox="0 0 16 16"
-															>
-																<path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4c0 .667.083 1.167.25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75c.167-.333.25-.833.25-1.5H2s-2 0-2-2V4zm1.398-.855a.758.758 0 0 0-.254.302A1.46 1.46 0 0 0 1 4.01V10c0 .325.078.502.145.602.07.105.17.188.302.254a1.464 1.464 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.758.758 0 0 0 .254-.302 1.464 1.464 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.757.757 0 0 0-.302-.254A1.46 1.46 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145z" />
-															</svg>
-														</div>
-													</div>
-
-													<div className="ml-8 bg-gradient-to-r from-primary/10 to-secondary/10 p-4 rounded-lg">
-														<h3 className="text-2xl font-semibold text-black">
-															{seriesTitle}
-														</h3>
-													</div>
-												</div>
-
-												{/* Events in this sub-category — single row, scrolls if overflow */}
-												<div className="ml-8">
-													{renderEventGroup(seriesEvents)}
-												</div>
+											{/* Events in this sub-category — single row, scrolls if overflow */}
+											<div>
+												{renderEventGroup(seriesEvents)}
 											</div>
 										</div>
 									))}

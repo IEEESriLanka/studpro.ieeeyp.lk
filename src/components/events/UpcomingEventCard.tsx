@@ -32,11 +32,11 @@ export function UpcomingEventCard({ event }: UpcomingEventCardProps) {
 
 	return (
 		<Card
-			className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:scale-[1.02] transition-all duration-200 cursor-pointer flex flex-col pt-0"
+			className="bg-white rounded-lg border border-gray-200 overflow-hidden shadow-xs hover:shadow-md hover:border-gray-300 transition-all duration-200 cursor-pointer flex flex-col pt-0 gap-0"
 			onClick={handleCardClick}
 		>
-			{/* Event image with "Upcoming" badge */}
-			<div className="relative w-full aspect-[16/10] overflow-hidden">
+			{/* Event image */}
+			<div className="relative w-full aspect-[16/10] overflow-hidden bg-gray-100">
 				{event.images && event.images.length > 0 && (
 					<Image
 						src={event.images[0]}
@@ -46,31 +46,18 @@ export function UpcomingEventCard({ event }: UpcomingEventCardProps) {
 						className="object-cover w-full h-full"
 					/>
 				)}
-				<span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-primary text-white text-xs font-semibold uppercase tracking-wider shadow-md">
-					Upcoming
-				</span>
 			</div>
 
 			{/* Event details */}
-			<div className="p-6 flex flex-col gap-4 flex-1">
-				<div className="text-center">
-					<h3 className="text-xl uppercase tracking-wider font-semibold text-black mb-2">
-						{event.title}
-					</h3>
-					{event.topic && (
-						<p className="text-sm text-secondary">{event.topic}</p>
-					)}
-				</div>
-
-				{/* Date / time / venue meta */}
-				<div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-primary">
-					<span className="flex items-center">
-						<BsCalendar className="h-3.5 w-3.5 mr-1" />
+			<div className="p-5 flex flex-col gap-3.5 flex-1">
+				<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500">
+					<span className="flex items-center font-medium text-primary">
+						<BsCalendar className="h-3.5 w-3.5 mr-1.5" />
 						{event.date}
 					</span>
 					{event.time && (
 						<span className="flex items-center">
-							<BsClock className="h-3.5 w-3.5 mr-1" />
+							<BsClock className="h-3.5 w-3.5 mr-1.5" />
 							{event.time}
 						</span>
 					)}
@@ -80,15 +67,24 @@ export function UpcomingEventCard({ event }: UpcomingEventCardProps) {
 					</span>
 				</div>
 
+				<div>
+					<h3 className="text-lg font-semibold text-gray-900 leading-snug">
+						{event.title}
+					</h3>
+					{event.topic && (
+						<p className="text-sm text-secondary mt-1">{event.topic}</p>
+					)}
+				</div>
+
 				{event.description && (
-					<p className="text-xs text-black/80 leading-relaxed line-clamp-3 text-center">
+					<p className="text-sm text-gray-600 leading-relaxed line-clamp-3">
 						{event.description}
 					</p>
 				)}
 
 				{/* Countdown to the event start */}
-				<div className="mt-auto pt-4 border-t border-secondary/20">
-					<p className="text-center text-xs uppercase tracking-wider text-secondary mb-3">
+				<div className="mt-auto pt-4 border-t border-gray-100">
+					<p className="text-xs font-medium uppercase tracking-wide text-gray-500 mb-2.5">
 						Starts in
 					</p>
 					<CountdownTimer targetDate={event.eventDate} />

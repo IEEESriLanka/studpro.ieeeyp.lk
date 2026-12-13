@@ -55,15 +55,16 @@ export function CountdownTimer({ targetDate }: CountdownTimerProps) {
 	];
 
 	return (
-		<div className="flex justify-center gap-2 sm:gap-3">
+		<div className="grid grid-cols-4 gap-2">
 			{units.map((unit) => (
-				<div key={unit.label} className="flex flex-col items-center">
-					<div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl  bg-[#EE7929] from-primary to-secondary text-white flex items-center justify-center shadow-md">
-						<span className="text-2xl sm:text-3xl font-bold tabular-nums">
-							{pad(unit.value)}
-						</span>
-					</div>
-					<span className="mt-2 text-xs uppercase tracking-wider text-secondary">
+				<div
+					key={unit.label}
+					className="flex flex-col items-center rounded-md border border-gray-200 bg-gray-50 px-2 py-2.5"
+				>
+					<span className="text-xl sm:text-2xl font-semibold tabular-nums text-gray-900 leading-none">
+						{pad(unit.value)}
+					</span>
+					<span className="mt-1.5 text-[11px] uppercase tracking-wide text-gray-500">
 						{unit.label}
 					</span>
 				</div>

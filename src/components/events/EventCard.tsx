@@ -24,45 +24,55 @@ export function EventCard({ session }: EventCardProps) {
 
 	return (
 		<Card
-			className="h-full w-full max-w-[350px] transition-all duration-200 hover:shadow-lg hover:scale-[1.02] bg-white cursor-pointer overflow-hidden pt-0 mx-auto"
+			className="h-full w-full max-w-[350px] flex flex-col gap-0 rounded-lg border border-gray-200 shadow-xs transition-all duration-200 hover:shadow-md hover:border-gray-300 bg-white cursor-pointer overflow-hidden pt-0 mx-auto"
 			onClick={handleCardClick}
 		>
 			{session.images && session.images.length > 0 && (
-				<div className="w-full aspect-[4/5] relative overflow-hidden">
-						<Image
-							src={session.images[0]}
-							alt={session.title}
-							width={350}
-							height={200}
-							className="object-cover w-full h-full"
-						/>
+				<div className="w-full aspect-[4/5] relative overflow-hidden bg-gray-100">
+					<Image
+						src={session.images[0]}
+						alt={session.title}
+						width={350}
+						height={200}
+						className="object-cover w-full h-full"
+					/>
 				</div>
 			)}
-			<CardContent className="px-6">
-				<div className="space-y-4 flex flex-col items-center text-center">
-					<div className="flex flex-col items-center">
-						<h3 className="text-xl uppercase tracking-wider font-semibold text-black mb-2">
-							{session.title}
-						</h3>
-						<p className="text-sm text-secondary leading-relaxed">
-							{session.topic}
-						</p>
-						<div className="flex items-center mt-2 text-xs text-primary">
-							<BsCalendar className="h-3.5 w-3.5 mr-1" />
+			<CardContent className="p-5 flex-1 flex flex-col">
+				<div className="flex flex-col flex-1 gap-3 text-left">
+					<div>
+						<div className="flex items-center text-xs font-medium text-primary mb-1.5">
+							<BsCalendar className="h-3.5 w-3.5 mr-1.5 shrink-0" />
 							<span>{session.date}</span>
 						</div>
+						<h3 className="text-lg font-semibold text-gray-900 leading-snug">
+							{session.title}
+						</h3>
+						{session.topic && (
+							<p className="text-sm text-secondary mt-1 leading-snug">
+								{session.topic}
+							</p>
+						)}
 						{session.description && (
-							<p className="text-xs text-black/80 mt-2 leading-relaxed line-clamp-3">
+							<p className="text-sm text-gray-600 mt-2 leading-relaxed line-clamp-3">
 								{session.description}
 							</p>
 						)}
 					</div>
 
-					<div className="pt-4 border-t border-secondary/20 w-full">
-						<div className="space-y-1 flex flex-col items-center">
-							<p className="font-medium text-black">{session.speaker.name}</p>
-							<p className="text-sm">{session.speaker.title}</p>
-							<p className="text-sm font-medium">{session.speaker.company}</p>
+					<div className="mt-auto pt-3 border-t border-gray-100 w-full">
+						<div className="space-y-0.5">
+							<p className="text-sm font-medium text-gray-900">
+								{session.speaker.name}
+							</p>
+							{session.speaker.title && (
+								<p className="text-xs text-gray-600">{session.speaker.title}</p>
+							)}
+							{session.speaker.company && (
+								<p className="text-xs font-medium text-gray-500">
+									{session.speaker.company}
+								</p>
+							)}
 						</div>
 					</div>
 				</div>

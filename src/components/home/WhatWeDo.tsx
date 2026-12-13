@@ -109,7 +109,7 @@ export const WhatWeDo = () => {
 			image: "/images/services/visit.png",
 		},
 		{
-			title: "Carrer Guidance",
+			title: "Career Guidance",
 			description:
 				"Career guidance sessions to help candidates understand the industry and how to prepare for it, including resume building, interview preparation, and more.",
 			image: "/images/services/career-guidance.png",
@@ -140,10 +140,10 @@ export const WhatWeDo = () => {
 				{/* Mobile view */}
 				<div className="flex flex-col md:hidden h-full px-4 py-12">
 					<div className="space-y-6 mb-8">
-						<h1 className="text-3xl font-bold text-secondary leading-tight drop-shadow-xl">
+						<h1 className="text-3xl font-bold text-secondary leading-tight">
 							What We Do
 						</h1>
-						<p className="text-base text-gray-600 leading-relaxed drop-shadow-xl">
+						<p className="text-base text-gray-600 leading-relaxed">
 							IEEE StudPro is an annual event hosted by the IEEE Young
 							Professionals Sri Lanka that intends to expose the talents and
 							skills of all fresh graduates and undergraduates in Sri Lanka to
@@ -230,10 +230,10 @@ export const WhatWeDo = () => {
 						>
 							<div className="px-6 lg:px-12 py-16 pt-32 space-y-16 h-full">
 								<div className="space-y-8">
-									<h1 className="text-4xl lg:text-5xl font-bold text-secondary leading-tight drop-shadow-xl">
+									<h1 className="text-4xl lg:text-5xl font-bold text-secondary leading-tight">
 										What We Do
 									</h1>
-									<p className="text-base lg:text-xl text-gray-600 leading-relaxed max-w-lg drop-shadow-xl">
+									<p className="text-base lg:text-xl text-gray-600 leading-relaxed max-w-lg">
 										IEEE StudPro is an annual event hosted by the IEEE Young
 										Professionals Sri Lanka that intends to expose the talents
 										and skills of all fresh graduates and undergraduates in Sri
@@ -247,7 +247,7 @@ export const WhatWeDo = () => {
 						</div>
 					</div>
 					{/* Right Side - Services List with Carousel */}
-					<div className="w-[34%] bg-gradient-to-br">
+					<div className="w-[34%]">
 						<div
 							className="h-full px-6 lg:px-12 pt-32"
 							style={{

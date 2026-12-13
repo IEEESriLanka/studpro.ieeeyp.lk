@@ -78,11 +78,9 @@ export const Events = () => {
 							<h2 className="text-2xl md:text-3xl lg:text-4xl uppercase text-secondary font-bold mb-4 md:mb-6">
 								Latest Events
 							</h2>
-							<p className="text-base md:text-lg mx-auto text-gray-600 px-2">
-								Explore our most recent events where innovation meets
-								inspiration. <br className="hidden md:block" />
-								Catch up with what you missed and stay tuned for more exciting
-								opportunities.
+							<p className="text-base md:text-lg mx-auto text-gray-600 px-2 max-w-2xl">
+								Recent sessions, workshops, and career events organized by IEEE
+								StudPro.
 							</p>
 						</div>
 						{/* Mobile Carousel */}
