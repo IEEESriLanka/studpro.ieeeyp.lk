@@ -68,7 +68,7 @@ export function PartnerTimeline({
 									return levelA - levelB;
 								})
 								.map((partner, index) => {
-									const years = calculatePartnerYears(partner);
+									const years = calculatePartnerYears(partner, partnersByYear);
 									const company = getPartnerByPartnerRecord(partner);
 									return (
 										<div

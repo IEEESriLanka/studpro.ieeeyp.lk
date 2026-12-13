@@ -2,10 +2,13 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PartnerTimeline } from "@/components/partners/PartnerTimeline";
-import { partnersByYear as staticPartnersByYear } from "@/data/partners";
+import {
+	PartnersByYear,
+	partnersByYear as staticPartnersByYear,
+} from "@/data/partners";
 
 interface PartnerTabsSwitcherProps {
-	partnersByYear?: any[];
+	partnersByYear?: PartnersByYear[];
 }
 
 export function PartnerTabsSwitcher({
