@@ -81,7 +81,7 @@ export function EventTimeline({
 						// Sub-group by series title if present
 						const eventsBySeries = new Map<string, any[]>();
 						for (const event of yearEvents) {
-							const seriesTitle = event.series?.title || event.seriesTitle || "Special Sessions";
+							const seriesTitle = (event.series?.title || event.seriesTitle || "").trim();
 							const existing = eventsBySeries.get(seriesTitle) || [];
 							existing.push(event);
 							eventsBySeries.set(seriesTitle, existing);
@@ -99,10 +99,12 @@ export function EventTimeline({
 								{/* Series within this year */}
 								{Array.from(eventsBySeries.entries()).map(
 									([seriesTitle, seriesEvents], sIdx) => (
-										<div key={`${year}-${seriesTitle}-${sIdx}`} className="mb-12">
-											<h3 className="text-xl font-bold text-secondary mb-6 text-center">
-												{seriesTitle}
-											</h3>
+										<div key={`${year}-${seriesTitle || "standalone"}-${sIdx}`} className="mb-12">
+											{seriesTitle ? (
+												<h3 className="text-xl font-bold text-secondary mb-6 text-center">
+													{seriesTitle}
+												</h3>
+											) : null}
 											{renderEventGroup(seriesEvents)}
 										</div>
 									),

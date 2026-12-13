@@ -94,8 +94,9 @@ export function EventCard({ session }: EventCardProps) {
 							<div className="flex items-center gap-1 text-[11px] font-semibold text-purple-600 mb-1">
 								<Layers className="w-3 h-3" />
 								<span>
-									{seriesTitle || "Series"}
-									{session.series_stage ? ` • ${session.series_stage}` : ""}
+									{seriesTitle && session.series_stage
+										? `${seriesTitle} • ${session.series_stage}`
+										: seriesTitle || session.series_stage}
 								</span>
 							</div>
 						)}
