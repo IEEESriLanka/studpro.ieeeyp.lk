@@ -1,12 +1,8 @@
 import { PartnerCard } from "./PartnerCard";
-import {
-	calculatePartnerYears,
-	getPartnerByPartnerRecord,
-	PartnersByYear,
-} from "@/data/partners";
+import type { SupabasePartnersByYear } from "@/lib/supabase";
 
 interface PartnerTimelineProps {
-	partnersByYear: PartnersByYear[];
+	partnersByYear: SupabasePartnersByYear[];
 	selectedYear?: number;
 }
 
@@ -59,23 +55,25 @@ export function PartnerTimeline({
 							{[...yearGroup.partners]
 								.sort((a, b) => {
 									// Default to highest number (lowest priority) if partnerLevel is undefined
-									const levelA = a.partnerLevel
-										? levelOrder[a.partnerLevel] || 5
+									const levelA = a.partner.partnerLevel
+										? levelOrder[a.partner.partnerLevel] || 5
 										: 5;
-									const levelB = b.partnerLevel
-										? levelOrder[b.partnerLevel] || 5
+									const levelB = b.partner.partnerLevel
+										? levelOrder[b.partner.partnerLevel] || 5
 										: 5;
-									return levelA - levelB;
+									if (levelA !== levelB) return levelA - levelB;
+									return a.displayOrder - b.displayOrder;
 								})
-								.map((partner, index) => {
-									const years = calculatePartnerYears(partner);
-									const company = getPartnerByPartnerRecord(partner);
+								.map((entry, index) => {
 									return (
 										<div
-											key={`${partner.companyId}-${index}`}
+											key={`${entry.partner.id}-${index}`}
 											className="group"
 										>
-											<PartnerCard partner={company} years={years} />
+											<PartnerCard
+												partner={entry.partner}
+												years={entry.years}
+											/>
 										</div>
 									);
 								})}

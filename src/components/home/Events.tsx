@@ -1,10 +1,7 @@
 "use client";
 
-import {
-	type EventWithContext,
-	getLatestCompletedEvents,
-	getNextEventCompletionTimestamp,
-} from "@/data/events";
+import type { EventWithContext } from "@/data/events";
+import { fetchLatestCompletedEvents } from "@/lib/supabase";
 import { useState, useEffect } from "react";
 import { EventCard } from "@/components/events/EventCard";
 import {
@@ -18,51 +15,35 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const LATEST_EVENTS_LIMIT = 3;
-// Max safe 32-bit signed integer delay for setTimeout (~24.8 days)
-const MAX_TIMEOUT_MS = 2_147_483_647;
 
 export const Events = () => {
 	const [latestEvents, setLatestEvents] = useState<EventWithContext[]>([]);
 
-	// Load completed latest events and auto-update whenever a scheduled event completes
+	// Fetch latest completed events from Supabase and refresh when returning to the tab
 	useEffect(() => {
-		let timeoutId: ReturnType<typeof setTimeout> | undefined;
+		let isCancelled = false;
 
-		const refreshLatestEvents = () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-				timeoutId = undefined;
-			}
-
-			const now = new Date();
-			setLatestEvents(getLatestCompletedEvents(LATEST_EVENTS_LIMIT, now));
-
-			const nextCompletion = getNextEventCompletionTimestamp(now);
-			if (nextCompletion !== null) {
-				const delay = Math.min(
-					Math.max(nextCompletion - now.getTime() + 1000, 1000),
-					MAX_TIMEOUT_MS,
-				);
-				timeoutId = setTimeout(refreshLatestEvents, delay);
+		const loadLatestEvents = async () => {
+			const data = await fetchLatestCompletedEvents(LATEST_EVENTS_LIMIT);
+			if (!isCancelled) {
+				setLatestEvents(data);
 			}
 		};
 
-		const handleVisibilityOrFocus = () => {
+		const handleVisibilityChange = () => {
 			if (document.visibilityState === "visible") {
-				refreshLatestEvents();
+				void loadLatestEvents();
 			}
 		};
 
-		refreshLatestEvents();
-		window.addEventListener("focus", refreshLatestEvents);
-		document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+		void loadLatestEvents();
+		window.addEventListener("focus", loadLatestEvents);
+		document.addEventListener("visibilitychange", handleVisibilityChange);
 
 		return () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-			}
-			window.removeEventListener("focus", refreshLatestEvents);
-			document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+			isCancelled = true;
+			window.removeEventListener("focus", loadLatestEvents);
+			document.removeEventListener("visibilitychange", handleVisibilityChange);
 		};
 	}, []);
 
@@ -78,9 +59,11 @@ export const Events = () => {
 							<h2 className="text-2xl md:text-3xl lg:text-4xl uppercase text-secondary font-bold mb-4 md:mb-6">
 								Latest Events
 							</h2>
-							<p className="text-base md:text-lg mx-auto text-gray-600 px-2 max-w-2xl">
-								Recent sessions, workshops, and career events organized by IEEE
-								StudPro.
+							<p className="text-base md:text-lg mx-auto text-gray-600 px-2">
+								Explore our most recent events where innovation meets
+								inspiration. <br className="hidden md:block" />
+								Catch up with what you missed and stay tuned for more exciting
+								opportunities.
 							</p>
 						</div>
 						{/* Mobile Carousel */}

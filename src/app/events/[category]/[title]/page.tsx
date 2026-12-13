@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getEventByCategoryAndTitle, CATEGORY_CONFIGS } from "@/data/events";
+import { fetchEventByCategoryAndTitle } from "@/lib/supabase";
 import { Card } from "@/components/ui/card";
 import { BackButton } from "@/components/ui/back-button";
 
@@ -21,8 +22,10 @@ export default async function EventPage(props: {
 	const params = await props.params;
 	const decodedTitle = decodeURIComponent(params.title);
 
-	// Find the event by category id and decoded title across all versions
-	const found = getEventByCategoryAndTitle(params.category, decodedTitle);
+	// Find the event in Supabase first, falling back to local static data
+	const found =
+		(await fetchEventByCategoryAndTitle(params.category, decodedTitle)) ||
+		getEventByCategoryAndTitle(params.category, decodedTitle);
 
 	// If no event matches, render the not-found page
 	if (!found) {
@@ -110,10 +113,14 @@ export default async function EventPage(props: {
 								About this event
 							</h2>
 							<div className="space-y-4">
-								<div>
-									<h3 className="text-lg font-medium text-black mb-2">Topic</h3>
-									<p className="text-secondary">{found.topic}</p>
-								</div>
+								{found.topic && (
+									<div>
+										<h3 className="text-lg font-medium text-black mb-2">
+											Topic
+										</h3>
+										<p className="text-secondary">{found.topic}</p>
+									</div>
+								)}
 
 								{found.description && (
 									<div>
@@ -131,16 +138,32 @@ export default async function EventPage(props: {
 
 					{/* Sidebar with speaker and venue info */}
 					<div className="space-y-6">
-						<Card className="p-6 bg-white">
-							<h3 className="text-lg font-semibold text-black mb-4">Speaker</h3>
-							<div className="space-y-2">
-								<p className="font-medium text-black">{found.speaker.name}</p>
-								<p className="text-sm text-secondary">{found.speaker.title}</p>
-								<p className="text-sm font-medium text-secondary">
-									{found.speaker.company}
-								</p>
-							</div>
-						</Card>
+						{(found.speaker.name ||
+							found.speaker.title ||
+							found.speaker.company) && (
+							<Card className="p-6 bg-white">
+								<h3 className="text-lg font-semibold text-black mb-4">
+									Speaker
+								</h3>
+								<div className="space-y-2">
+									{found.speaker.name && (
+										<p className="font-medium text-black">
+											{found.speaker.name}
+										</p>
+									)}
+									{found.speaker.title && (
+										<p className="text-sm text-secondary">
+											{found.speaker.title}
+										</p>
+									)}
+									{found.speaker.company && (
+										<p className="text-sm font-medium text-secondary">
+											{found.speaker.company}
+										</p>
+									)}
+								</div>
+							</Card>
+						)}
 
 						<Card className="p-6 bg-white">
 							<h3 className="text-lg font-semibold text-black mb-4">Venue</h3>

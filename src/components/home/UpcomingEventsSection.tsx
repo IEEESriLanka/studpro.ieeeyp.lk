@@ -27,7 +27,8 @@ export function UpcomingEventsSection() {
 						Upcoming Events
 					</h2>
 					<p className="text-base md:text-lg mx-auto text-gray-600 px-2">
-						See what is coming up next at IEEE StudPro.
+						Mark your calendars — our next events are just around the corner.
+						The countdown is on!
 					</p>
 				</div>
 

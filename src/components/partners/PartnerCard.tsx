@@ -11,6 +11,14 @@ interface PartnerCardProps {
 }
 
 export function PartnerCard({ partner, years }: PartnerCardProps) {
+	const logoSrc = partner.logo
+		? partner.logo.startsWith("http://") ||
+			partner.logo.startsWith("https://") ||
+			partner.logo.startsWith("/")
+			? partner.logo
+			: `/images/partners/${partner.logo}`
+		: `/images/partners/${partner.id}.png`;
+
 	return (
 		<Link
 			href={partner.website || "#"}
@@ -18,10 +26,10 @@ export function PartnerCard({ partner, years }: PartnerCardProps) {
 			rel="noopener noreferrer"
 			className="block h-full"
 		>
-			<Card className="h-full rounded-lg border border-gray-200 shadow-xs transition-all duration-200 hover:shadow-md hover:border-gray-300 bg-white overflow-hidden pt-0 cursor-pointer">
+			<Card className="h-full transition-all duration-200 hover:shadow-lg hover:scale-[1.02] bg-white overflow-hidden pt-0 cursor-pointer">
 				<div className="w-full h-[150px] relative flex items-center justify-center pt-10 p-6 ">
 					<Image
-						src={`/images/partners/${partner.logo || partner.id + ".png"}`}
+						src={logoSrc}
 						alt={partner.name}
 						width={180}
 						height={100}
