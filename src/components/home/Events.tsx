@@ -1,7 +1,6 @@
 "use client";
 
 import { getLatestCompletedEvents } from "@/data/events";
-import { createClient } from "@/lib/supabase/client";
 import { useState, useEffect } from "react";
 import { EventCard } from "@/components/events/EventCard";
 import {
@@ -26,35 +25,15 @@ export const Events = () => {
 
 		const loadLatestEvents = async () => {
 			try {
-				const supabase = createClient();
-				const todayIso = new Date().toISOString().split("T")[0];
-
-				const { data, error } = await (supabase as any)
-					.from("events")
-					.select(`
-						id,
-						title,
-						topic,
-						category,
-						event_date,
-						time,
-						venue,
-						description,
-						images,
-						delivery_mode,
-						series_stage,
-						series_order,
-						cycle:studpro_cycles(id, version, year, is_active),
-						series:event_series(id, title),
-						speakers(*)
-					`)
-					.lte("event_date", todayIso)
-					.order("event_date", { ascending: false })
-					.limit(LATEST_EVENTS_LIMIT);
-
-				if (!isCancelled && !error && data && data.length > 0) {
-					setLatestEvents(data);
-					return;
+				const res = await fetch(`/api/events/latest?limit=${LATEST_EVENTS_LIMIT}`, {
+					cache: "no-store",
+				});
+				if (res.ok) {
+					const json = await res.json();
+					if (!isCancelled && Array.isArray(json.events) && json.events.length > 0) {
+						setLatestEvents(json.events);
+						return;
+					}
 				}
 			} catch (err) {
 				console.warn("Falling back to static latest events:", err);
